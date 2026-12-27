@@ -124,12 +124,19 @@ Use real executable filenames and appropriate extensions. Include setup commands
 
 Choose the lightest suitable toolchain:
 
-- yt-dlp (optional): When requested, search official sources such as YouTube for suitable B-roll or clips and obtain them only where downloading and use are permitted. Record source links and any required attribution.
-- FFmpeg and FFprobe for analysis, audio preparation, encoding and verification.
-- Local Whisper or faster-whisper for word timing. If the decoder fails, feed FFmpeg-decoded mono PCM. Confirm names, dates, currency and closing words by ear.
-- HyperFrames or Remotion for layered motion and kinetic typography. Chromium/Playwright with Canvas or Node canvas are alternatives. Use deterministic frame seeking and seeded randomness.
-- Three.js or Blender for product rotation, moving screens and physical lighting. Use numbered transparent frames or direct rendering. Avoid stretching a front photograph to imply unseen sides.
-- Editable SVG or vector paths for leaders, masks, charts and geometry. Use approved asset tools for missing illustrations. Keep text separate from generated artwork.
+- **yt-dlp** (optional): When requested, search official sources such as YouTube for suitable B-roll or clips and obtain them only where downloading and use are permitted (`yt-dlp -f "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best" <url>`). Record source links and any required attribution.
+- **FFmpeg and FFprobe**: Core analysis, audio preparation, silence trimming, loudness normalization (`ebur128=peak=true`), encoding (`H.264`, `yuv420p`, `bt709`, `+faststart`, `AAC 48 kHz`), and verification.
+- **REA-video** (`rea-video`): Shot-by-shot reference breakdown when installed (`pip install "rea-video @ git+https://github.com/JuneYaooo/rea-video"`). Check `rea-video --help` before use; keep local FFmpeg/OpenCV/Pillow fallback if unavailable.
+- **Local speech timing (`faster-whisper` / `Whisper` / `whisperX`)**: Use `faster-whisper` in Python (`word_timestamps=True`) for fast local word-level transcription; feed FFmpeg-decoded 16 kHz mono PCM if the decoder fails. Use `whisperX` only when forced alignment is required and PyTorch is available. Always confirm names, dates, currency, and closing words by ear.
+- **Audio & visual analysis (`librosa`, `scikit-image`, `rembg`, `OpenCV`, `NumPy`, `SciPy`, `Pillow`)**:
+  - `librosa`: Music tempo, beat frames, onset strength, and spectral energy tracking for beat-synced cuts.
+  - `scikit-image` (`skimage.metrics.structural_similarity`): SSIM comparisons between reference and candidate frames.
+  - `rembg` (`u2net_human_seg`): AI portrait/hair matting for pop-out speaker cards over light or textured backgrounds (inspect 2 test frames before batching).
+- **HyperFrames CLI** (`hyperframes`): Code-driven HTML/CSS/SVG motion graphics, timeline inspection, automated checks (`lint`, `check --json`), snapshots (`snapshot`), and deterministic MP4 rendering (`render --quality looks|delivery -o out.mp4`). Invoke via `hyperframes <cmd>` or `npx hyperframes <cmd>`.
+- **Remotion** (`remotion`, `@remotion/cli`): React-based deterministic frame-by-frame motion graphics and kinetic typography. Prefer project-local dependencies for reproducible renders (`node_modules\@remotion\cli\remotion-cli.js` works safely on Windows paths containing `&`). In Remotion v4+, use `--jpeg-quality=88` with `--image-format=jpeg` (not removed `--quality`).
+- **Three.js** (`three`, `@types/three`, `@react-three/fiber`, `@react-three/drei`, `@remotion/three`) — or optional Blender: Use Three.js inside Remotion (`<ThreeCanvas>`) for true 3D geometry (monoliths, extruded 3D text, stepped charts, perspective walls, retro CRT stacks, product rotation, directional lights, cast shadows, and camera moves). When rendering headless WebGL in Remotion, pass `--gl=angle` (or `swiftshader`). Avoid stretching a flat 2D photo to imply unseen 3D sides. Use Blender only when photoreal offline renders exceed procedural Three.js materials.
+- **Chromium / Playwright & Editable SVG**: Use Playwright for clean website/repo screenshots and Canvas rendering fallbacks; use editable SVG/vector paths for leaders, masks, charts, and geometry. Keep text separate from generated artwork.
+- **Global vs. Skill ZIP hygiene**: Keep CLI tools and `node_modules` installed globally or in a project-local env (e.g., `assets-local/remotion-env/`), **never** inside a portable skill ZIP. Inside the skill ZIP, document only the required package names, versions, setup commands, and reusable source components.
 
 Bundle compact timing data, key-pose boards, recipes and permitted assets so routine future use does not need the original movie. When source frames cannot travel with the ZIP, use measurements or schematic substitutes. Exact future pixel comparisons can still require the original source.
 
