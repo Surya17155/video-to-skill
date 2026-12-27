@@ -6,6 +6,24 @@ Turn a reference video's editing style into a reusable skill for your AI coding 
 
 Video to Skill is an AI skill, not a video editor. It guides an agent to analyze a reference video and create a distinct, portable video-editing skill. That new skill can help an agent apply a similar editing workflow to new footage.
 
+## Example videos
+
+These videos demonstrate results created using editing skills developed
+with Video to Skill.
+
+### Example 1:
+
+https://github.com/user-attachments/assets/4659682a-d6a4-4cf3-bb29-1029dac959ed
+
+### Example 2:
+
+https://github.com/user-attachments/assets/359ff0e5-53f8-4e3e-889c-02af7229ebaa
+
+### Example 3:
+
+https://github.com/user-attachments/assets/a6b249ee-af10-4474-a6f4-547f3b47d636
+
+
 ## How to use it
 
 1. Download this repository (Code > Download ZIP) and extract it. Keep `SKILL.md`, `agents/` and `references/` together.
