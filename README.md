@@ -27,6 +27,31 @@ https://github.com/user-attachments/assets/a6b249ee-af10-4474-a6f4-547f3b47d636
 
 https://github.com/user-attachments/assets/359ff0e5-53f8-4e3e-889c-02af7229ebaa
 
+## Quick start: copy this prompt
+
+Use this with Claude Code, Codex, Antigravity, or another AI agent that can access the repository and your video. Attach your reference video to the agent, or provide an accessible local file path, then copy and send this prompt:
+
+```text
+Use Video to Skill from https://github.com/Surya17155/video-to-skill.
+
+Get the repository and install or make the skill available using the method
+supported by your environment. Keep SKILL.md, agents/, and references/
+together. Read SKILL.md and the complete references/workflow.md, then follow
+the workflow using my attached reference video (or the local path I provide).
+
+Analyze the video and create a distinct, portable video-editing skill. Validate
+it and deliver the skill as a ZIP. Preserve my original video and existing
+skills. Do not install the newly created skill unless I ask.
+
+Ask me only for missing access or required information. If your environment
+cannot install skills, access the repository or inspect the video, explain the
+limitation and the steps I need to take. Ask for specific permission before
+editing or rendering video or previews, generating visual assets, spending
+credits, or uploading my video to an external service.
+```
+
+The agent needs access to the repository, the reference video, and suitable local analysis tools. Its ability to install skills and analyze video depends on its environment; it may ask you to provide access or install missing tools.
+
 ## How to use it
 
 1. Download this repository (Code > Download ZIP) and extract it. Keep `SKILL.md`, `agents/` and `references/` together.
