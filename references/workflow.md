@@ -124,6 +124,7 @@ Use real executable filenames and appropriate extensions. Include setup commands
 
 Choose the lightest suitable toolchain:
 
+- yt-dlp (optional): When requested, search official sources such as YouTube for suitable B-roll or clips and obtain them only where downloading and use are permitted. Record source links and any required attribution.
 - FFmpeg and FFprobe for analysis, audio preparation, encoding and verification.
 - Local Whisper or faster-whisper for word timing. If the decoder fails, feed FFmpeg-decoded mono PCM. Confirm names, dates, currency and closing words by ear.
 - HyperFrames or Remotion for layered motion and kinetic typography. Chromium/Playwright with Canvas or Node canvas are alternatives. Use deterministic frame seeking and seeded randomness.
