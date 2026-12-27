@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video to Skill"
+  short_description: "Build a reusable editing skill from a reference video"
+  default_prompt: "Use $video-to-skill to analyze the supplied reference video and deliver a reusable editing skill ZIP without rendering a video."
