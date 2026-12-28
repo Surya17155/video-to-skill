@@ -27,6 +27,10 @@ https://github.com/user-attachments/assets/a6b249ee-af10-4474-a6f4-547f3b47d636
 
 https://github.com/user-attachments/assets/5b603877-5818-489b-ac36-5875fbc8d38e
 
+### Example 5:
+
+https://github.com/user-attachments/assets/66a0acf5-57c4-4e8f-82f4-d5eb36938b34
+
 ## Quick start: copy this prompt
 
 Use this with Claude Code, Codex, Antigravity, or another AI agent that can access the repository and your video. Attach your reference video to the agent, or provide an accessible local file path, then copy and send this prompt:
